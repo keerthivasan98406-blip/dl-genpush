@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: codebox-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node src/server.js
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: JUDGE0_API_URL
+        value: https://ce.judge0.com
+      - key: JUDGE0_API_KEY
+        value: ""
+      - key: FRONTEND_URL
+        value: https://your-netlify-app.netlify.app
