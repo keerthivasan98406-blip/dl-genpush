@@ -1,14 +1,10 @@
 import axios from 'axios'
 import { getMockOutput } from './mockOutputs'
 
-// In dev: Vite proxy forwards /api → localhost:5000
-// In production (Netlify): use VITE_API_URL env variable pointing to Render backend
-const BASE_URL = import.meta.env.VITE_API_URL
-  ? import.meta.env.VITE_API_URL + '/api'
-  : '/api'
-
+// Same origin in production (Render serves both frontend + backend)
+// Vite proxy handles /api → localhost:5000 in development
 const api = axios.create({
-  baseURL: BASE_URL,
+  baseURL: '/api',
   timeout: 30000,
 })
 

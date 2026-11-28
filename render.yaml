@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: codebox
+    env: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: node src/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JUDGE0_API_URL
+        value: https://ce.judge0.com
+      - key: JUDGE0_API_KEY
+        value: ""
+      - key: JUDGE0_API_HOST
+        value: ""
