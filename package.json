@@ -1,0 +1,12 @@
+{
+  "name": "codebox",
+  "version": "1.0.0",
+  "description": "CodeBox - Online multi-language IDE",
+  "scripts": {
+    "build": "npm install --prefix frontend && npm run build --prefix frontend && npm install --prefix backend",
+    "start": "node backend/src/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
